@@ -1,0 +1,64 @@
+---
+import "@fontsource-variable/playfair-display";
+import "@fontsource-variable/jost";
+import HeroBanner from "@components/HeroBanner.astro";
+import NavBar from "@components/NavBar.astro";
+import FooterBlock from "@components/FooterBlock.astro";
+
+import { ClientRouter } from "astro:transitions"; //para evitar saltos al cambiar de páginas
+const { title, description } = Astro.props;
+---
+
+<style is:global>
+  :root {
+    --theme-color-lightest: #f2e1d8;
+    --theme-color-light: #f29057;
+    --theme-color-medium: #d9734e;
+    --theme-color-dark: hwb(218 25% 65%);
+    --theme-color-darkest: #000;
+
+    --theme-warm-color-light: #ebc2ac;
+    --theme-cold-color-light: #c2d9eb;
+    
+    --serif-font: "Playfair Display Variable", sans-serif;
+    --sans-font: "Jost Variable", "sans-serif";
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background-color: var(--theme-cold-color-light);
+  }
+  .content{
+    padding: 1rem 3rem;
+    max-width: 1024px;
+    margin: auto;
+  }
+  .svg-srpite{
+    display: none;
+  }
+</style>
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <ClientRouter />
+  </head>
+  <body>
+    <div class="page">
+      <NavBar />
+      <HeroBanner character="avocat.png" />
+      <main class="content">
+        <slot />
+      </main>
+      <FooterBlock />
+    </div>
+  </body>
+</html>
